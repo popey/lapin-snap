@@ -16,7 +16,7 @@ parts:
     plugin: rust
     rust-channel: none
     build-packages: [cargo, rustc]
-    rust-cargo-parameters: [--locked]
+    # The core24 Rust plugin already passes --locked to cargo install.
 
 apps:
   lapin:

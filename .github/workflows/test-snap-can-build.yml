@@ -38,4 +38,5 @@ jobs:
           path: |
             ${{ steps.snapcraft.outputs.snap }}
             test-results/
-          if-no-files-found: error
+            /home/runner/.local/state/snapcraft/log/
+          if-no-files-found: warn
