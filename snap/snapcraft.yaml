@@ -1,22 +1,24 @@
 name: lapin
-adopt-info: lapin
-summary: lapin
-base: core18
+version: '1.0.7+git.a6b34c93'
+summary: A terminal strategy game with a rabbit and a pink knight
+base: core24
 description: |
-  A game I built under direction of my kids
-  Move a rabbit trying to reach grass withhout being eaten or fired at.
-
+  Move a rabbit to a patch of grass without being eaten or fired at.
+  Play the included campaign, create levels, and pack your own campaigns.
+license: MIT
+grade: devel
 confinement: strict
 
 parts:
   lapin:
     source: https://github.com/Canop/lapin.git
+    source-commit: a6b34c93b065b2606bb7a0b1034083d96e15a741
     plugin: rust
-    override-pull: |
-      snapcraftctl pull
-      snapcraftctl set-version "$(git rev-parse --short HEAD)"
+    rust-channel: none
+    build-packages: [cargo, rustc]
+    rust-cargo-parameters: [--locked]
 
 apps:
   lapin:
-    command: lapin
-
+    command: bin/lapin
+    plugs: [home]
