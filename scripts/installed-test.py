@@ -110,12 +110,14 @@ with tempfile.TemporaryDirectory(prefix='lapin-check-', dir=Path.home()) as temp
              [('Hit arrows to move', b'?'), ("You're a cute rabbit", b'q')])
     terminal(directory, 'campaign-win', ['play', 'packed.mpack'],
              [('Hit arrows to move', b'\x1b[C'), ('WIN', b'q')])
+    wins = (directory / 'data/lapin/wins').read_text().splitlines()
+    assert len(wins) == 1 and re.fullmatch(r'[0-9a-f]{40}', wins[0]), 'Win was not saved'
     terminal(directory, 'included-campaign', [], [('to quit', b'q')])
     (RESULTS / 'result.json').write_text(json.dumps(dict(
         command=COMMAND, passed=True,
         checks=['help', 'campaign creation', 'external level packing',
                 'MessagePack to JSON round-trip without external files',
-                'custom campaign terminal launch and help', 'move to grass and win',
+                'custom campaign terminal launch and help', 'move to grass and persist win',
                 'included campaign terminal launch',
                 'clean terminal quit']), indent=2) + '\n')
 print('Lapin installed workflow checks passed')
