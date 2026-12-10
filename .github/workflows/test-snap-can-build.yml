@@ -27,7 +27,7 @@ jobs:
         run: |
           sudo snap install --dangerous "$SNAP_FILE"
           snap list lapin
-          test "$(snap list lapin | awk 'NR == 2 {print $2}')" = 1.0.7+git.a6b34c93
+          test "$(snap list lapin | awk 'NR == 2 {print $2}')" = 1.0.7
       - name: Test installed campaign and terminal workflows
         run: python3 scripts/installed-test.py -- snap run lapin
       - name: Retain artifact and test evidence

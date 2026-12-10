@@ -1,5 +1,5 @@
 name: lapin
-version: '1.0.7+git.a6b34c93'
+version: '1.0.7'
 summary: A terminal strategy game with a rabbit and a pink knight
 base: core24
 description: |
