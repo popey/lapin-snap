@@ -111,7 +111,7 @@ with tempfile.TemporaryDirectory(prefix='lapin-check-', dir=Path.home()) as temp
     terminal(directory, 'campaign-win', ['play', 'packed.mpack'],
              [('Hit arrows to move', b'\x1b[C'), ('WIN', b'q')])
     wins = (directory / 'data/lapin/wins').read_text().splitlines()
-    assert len(wins) == 1 and re.fullmatch(r'[0-9a-f]{40}', wins[0]), 'Win was not saved'
+    assert len(wins) == 1 and re.fullmatch(r'[0-9A-F]{40}', wins[0]), 'Win was not saved'
     terminal(directory, 'included-campaign', [], [('to quit', b'q')])
     (RESULTS / 'result.json').write_text(json.dumps(dict(
         command=COMMAND, passed=True,
